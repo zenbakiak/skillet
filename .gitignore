@@ -22,3 +22,9 @@ skill-publish/
 
 # Output of scripts/run_performance_suite.sh
 performance_results/
+
+# Local tool state and run output
+.serena/
+.claude/*.lock
+benches/benchmark_report_*.md
+*.log
