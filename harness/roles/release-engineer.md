@@ -14,7 +14,9 @@ Gitflow per ADR-0009.
 1. `develop` green on CI, all backlog items in the release are `done`.
 2. Branch `release/X.Y.Z` from `develop`. Only version bump, changelog, and release fixes go here.
 3. Bump `Cargo.toml` version and move `CHANGELOG.md` "Unreleased" under the new version
-   (group entries by commit type: `feat`, `fix`, `perf`, …).
+   (group entries by commit type: `feat`, `fix`, `perf`, …). `fuzz/` has its own lock, so also
+   run `cargo update -p skillet --manifest-path fuzz/Cargo.toml`; otherwise `fuzz.yml` fails at
+   `cargo fetch --locked`.
 4. `cargo publish --dry-run` and check `cargo package --list` matches `include` (no missing files,
    no stray files).
 5. Human opens the PR `release/X.Y.Z` → `main`. That PR is the release dry run: `release.yml`
